@@ -153,7 +153,7 @@ export default function App() {
 
   const [skillFilter, setSkillFilter] = useState<'all' | SkillCategoryKey>('all');
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-  const [sliderViewMode, setSliderViewMode] = useState<'render' | 'cad'>('render');
+  const [sliderViewMode, setSliderViewMode] = useState<'render' | 'cad'>('cad');
   const [activeBeatId, setActiveBeatId] = useState<string>(
     VISUAL_PRESENTATION_COPY.storyboardBeats[0].id
   );
@@ -171,6 +171,7 @@ export default function App() {
   const [reelImgError, setReelImgError] = useState(false);
   const [certImgError, setCertImgError] = useState(false);
   const [projectImgErrors, setProjectImgErrors] = useState<Record<string, boolean>>({});
+  const [cadImgErrors, setCadImgErrors] = useState<Record<string, boolean>>({});
 
   // Contact form state
   const [contactName, setContactName] = useState('');
@@ -322,13 +323,18 @@ export default function App() {
     VISUAL_PRESENTATION_COPY.storyboardBeats[0];
 
   const handlePrevProject = () => {
-    setActiveProjectIndex((prev) =>
-      prev === 0 ? PROJECT_CASE_STUDIES.length - 1 : prev - 1
-    );
+    const nextIdx =
+      activeProjectIndex === 0 ? PROJECT_CASE_STUDIES.length - 1 : activeProjectIndex - 1;
+    setActiveProjectIndex(nextIdx);
+    const nextProj = PROJECT_CASE_STUDIES[nextIdx];
+    setSliderViewMode(nextProj?.floorplanUrl ? 'cad' : 'render');
   };
 
   const handleNextProject = () => {
-    setActiveProjectIndex((prev) => (prev + 1) % PROJECT_CASE_STUDIES.length);
+    const nextIdx = (activeProjectIndex + 1) % PROJECT_CASE_STUDIES.length;
+    setActiveProjectIndex(nextIdx);
+    const nextProj = PROJECT_CASE_STUDIES[nextIdx];
+    setSliderViewMode(nextProj?.floorplanUrl ? 'cad' : 'render');
   };
 
   const handleCopyBio = async () => {
@@ -622,10 +628,10 @@ export default function App() {
               <div className="space-y-1">
                 <div className="text-xs font-mono text-[#06B6D4]">Case Studies & Languages</div>
                 <div className="text-2xl font-bold text-white">
-                  <AnimatedCounter target={3} suffix="+" />{' '}
+                  <AnimatedCounter target={3} />{' '}
                   <span className="text-sm font-normal text-slate-300">· EN / HI</span>
                 </div>
-                <div className="text-xs text-slate-400">Residential, Commercial & Bridge</div>
+                <div className="text-xs text-slate-400">Office, Residential & 3D Exterior</div>
               </div>
             </div>
           </section>
@@ -906,28 +912,39 @@ export default function App() {
                   2D Floorplan to 3D Visual Render Showcase
                 </h2>
                 <p className="mt-2 text-sm md:text-base text-slate-300">
-                  Navigate through residential, commercial, and civil-infrastructure case studies
-                  and switch live between AutoCAD 2D schematics and SketchUp 3D renders.
+                  Explore Ankit Suthar&apos;s 3 featured projects — Office Interior (2D CAD),
+                  Residential Interior (2D CAD), and Residential Exterior (SketchUp 3D Model).
                 </p>
               </div>
 
               {/* Slider Navigation Controls */}
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <div className="flex items-center gap-1 p-1 bg-white/5 border border-white/10 rounded-lg">
-                  {PROJECT_CASE_STUDIES.map((proj, idx) => (
-                    <button
-                      key={proj.id}
-                      type="button"
-                      onClick={() => setActiveProjectIndex(idx)}
-                      className={`px-3 py-1.5 text-xs font-mono rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        activeProjectIndex === idx
-                          ? 'bg-[#06B6D4] text-[#07090F] font-semibold'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </button>
-                  ))}
+                  {PROJECT_CASE_STUDIES.map((proj, idx) => {
+                    const shortLabel =
+                      proj.id === 'office-interior-design'
+                        ? '01 · Office'
+                        : proj.id === 'residential-interior-design'
+                          ? '02 · Residential'
+                          : '03 · Exterior';
+                    return (
+                      <button
+                        key={proj.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveProjectIndex(idx);
+                          setSliderViewMode(proj.floorplanUrl ? 'cad' : 'render');
+                        }}
+                        className={`px-3 py-1.5 text-xs font-mono rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          activeProjectIndex === idx
+                            ? 'bg-[#06B6D4] text-[#07090F] font-semibold'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {shortLabel}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <button
@@ -949,8 +966,121 @@ export default function App() {
               </div>
             </div>
 
+            {/* All Projects Quick Gallery (Both Office & Residential CAD Plans Visible Simultaneously) */}
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {PROJECT_CASE_STUDIES.map((proj, idx) => {
+                const isSelected = activeProjectIndex === idx;
+                return (
+                  <div
+                    key={proj.id}
+                    className={`glass-panel rounded-2xl overflow-hidden transition-all flex flex-col ${
+                      isSelected
+                        ? 'border-[#06B6D4] shadow-[0_0_24px_rgba(6,182,212,0.18)]'
+                        : 'hover:border-white/25'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveProjectIndex(idx);
+                        setSliderViewMode(proj.floorplanUrl ? 'cad' : 'render');
+                      }}
+                      className="text-left flex-1 flex flex-col cursor-pointer"
+                    >
+                      <div
+                        className={`aspect-[16/10] w-full overflow-hidden border-b border-white/10 flex items-center justify-center ${
+                          proj.floorplanUrl
+                            ? proj.floorplanBg === 'light'
+                              ? 'bg-white p-2.5'
+                              : 'bg-[#020408] p-2.5'
+                            : 'bg-[#090D16]'
+                        }`}
+                      >
+                        {proj.floorplanUrl && !cadImgErrors[proj.id] ? (
+                          <img
+                            src={proj.floorplanUrl}
+                            alt={proj.floorplanAlt ?? proj.title}
+                            referrerPolicy="no-referrer"
+                            onError={() =>
+                              setCadImgErrors((prev) => ({
+                                ...prev,
+                                [proj.id]: true,
+                              }))
+                            }
+                            className="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <img
+                            src={proj.imageUrl}
+                            alt={proj.imageAlt}
+                            referrerPolicy="no-referrer"
+                            onError={() =>
+                              setProjectImgErrors((prev) => ({
+                                ...prev,
+                                [proj.id]: true,
+                              }))
+                            }
+                            className="w-full h-full object-cover"
+                          />
+                        )}
+                      </div>
+
+                      <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                            <span className="text-[#06B6D4]">Project {proj.index}</span>
+                            <span className="text-[#F59E0B]">
+                              {proj.spaceBreakdown
+                                ? proj.id === 'residential-exterior-design'
+                                  ? `${proj.spaceBreakdown.length} 3D Features`
+                                  : `${proj.spaceBreakdown.length} Space Zones`
+                                : proj.areaOrSpan}
+                            </span>
+                          </div>
+                          <h3 className="mt-1.5 text-base font-semibold text-white leading-snug">
+                            {proj.title}
+                          </h3>
+                          <p className="mt-1 text-xs text-slate-400">{proj.projectType}</p>
+                        </div>
+
+                        {proj.spaceBreakdown && (
+                          <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+                            {proj.spaceBreakdown.map((z) => z.zone).join(' · ')}
+                          </p>
+                        )}
+                      </div>
+                    </button>
+
+                    <div className="px-5 py-3 border-t border-white/10 flex items-center justify-between gap-2 bg-white/[0.02]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveProjectIndex(idx);
+                          setSliderViewMode(proj.floorplanUrl ? 'cad' : 'render');
+                        }}
+                        className={`text-xs font-medium cursor-pointer transition-colors ${
+                          isSelected ? 'text-[#06B6D4]' : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {isSelected ? 'Viewing Details Below' : 'Inspect Details'}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(proj)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#F59E0B] hover:text-[#FBBF24] cursor-pointer"
+                      >
+                        <span>Fullscreen</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
             {/* Active Slider Case Study Card */}
-            <div className="mt-10">
+            <div className="mt-8">
               <AnimatePresence mode="wait">
                 <motion.article
                   key={activeProject.id}
@@ -970,17 +1100,6 @@ export default function App() {
                       <div className="flex items-center gap-1 p-1 bg-white/5 border border-white/10 rounded-lg">
                         <button
                           type="button"
-                          onClick={() => setSliderViewMode('render')}
-                          className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                            sliderViewMode === 'render'
-                              ? 'bg-[#06B6D4] text-[#07090F] font-semibold'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
-                        >
-                          3D Render
-                        </button>
-                        <button
-                          type="button"
                           onClick={() => setSliderViewMode('cad')}
                           className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             sliderViewMode === 'cad'
@@ -989,6 +1108,17 @@ export default function App() {
                           }`}
                         >
                           2D Floorplan
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSliderViewMode('render')}
+                          className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            sliderViewMode === 'render'
+                              ? 'bg-[#06B6D4] text-[#07090F] font-semibold'
+                              : 'text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          3D Render
                         </button>
                       </div>
                     </div>
@@ -1035,10 +1165,33 @@ export default function App() {
                             transition={{duration: 0.22}}
                             className="w-full h-full"
                           >
-                            <BlueprintSchematics
-                              type={activeProject.categoryKey}
-                              sheetRef={activeProject.drawingSheetRef}
-                            />
+                            {activeProject.floorplanUrl && !cadImgErrors[activeProject.id] ? (
+                              <div
+                                className={`w-full h-full p-3 flex items-center justify-center ${
+                                  activeProject.floorplanBg === 'light'
+                                    ? 'bg-white'
+                                    : 'bg-[#020408]'
+                                }`}
+                              >
+                                <img
+                                  src={activeProject.floorplanUrl}
+                                  alt={activeProject.floorplanAlt ?? activeProject.title}
+                                  referrerPolicy="no-referrer"
+                                  onError={() =>
+                                    setCadImgErrors((prev) => ({
+                                      ...prev,
+                                      [activeProject.id]: true,
+                                    }))
+                                  }
+                                  className="w-full h-full object-contain"
+                                />
+                              </div>
+                            ) : (
+                              <BlueprintSchematics
+                                type={activeProject.categoryKey}
+                                sheetRef={activeProject.drawingSheetRef}
+                              />
+                            )}
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -1130,6 +1283,41 @@ export default function App() {
                       </button>
                     </div>
                   </div>
+
+                  {/* Full-width Space Description & Zone Program */}
+                  {activeProject.spaceBreakdown && activeProject.spaceBreakdown.length > 0 && (
+                    <div className="lg:col-span-12 pt-6 border-t border-white/10">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                        <h4 className="text-sm font-semibold text-white">
+                          Space Description & Zone Program
+                        </h4>
+                        <span className="text-xs font-mono text-[#06B6D4]">
+                          {activeProject.spaceBreakdown.length} Documented Zones
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {activeProject.spaceBreakdown.map((item, idx) => (
+                          <div
+                            key={item.zone}
+                            className="rounded-xl bg-[#07090F]/80 border border-white/10 hover:border-[#06B6D4]/45 transition-colors p-4 space-y-1.5"
+                          >
+                            <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                              <span className="text-[#06B6D4] tabular-nums">
+                                {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                              </span>
+                              <span className="text-[#F59E0B] font-semibold text-right">
+                                {item.zone}
+                              </span>
+                            </div>
+                            <p className="text-xs leading-relaxed text-slate-300">
+                              {item.description}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </motion.article>
               </AnimatePresence>
             </div>

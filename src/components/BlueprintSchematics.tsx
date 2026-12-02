@@ -31,7 +31,7 @@ export function BlueprintSchematics({type, sheetRef}: BlueprintSchematicsProps) 
             viewBox="0 0 640 340"
             className="w-full h-full max-h-[300px]"
             role="img"
-            aria-label="2D AutoCAD floorplan schematic for The Courtyard Horizon 3BHK Residence"
+            aria-label="2D AutoCAD floorplan schematic for Residential Interior & Exterior Architecture"
           >
             {/* Outer Structural Wall */}
             <rect

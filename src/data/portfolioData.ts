@@ -26,9 +26,16 @@ export interface ProjectCaseStudy {
   year: string;
   imageUrl: string;
   imageAlt: string;
+  floorplanUrl?: string;
+  floorplanAlt?: string;
+  floorplanBg?: 'light' | 'dark';
   conceptAndChallenge: string;
   softwareUsed: string[];
   keyFeatures: string[];
+  spaceBreakdown?: {
+    zone: string;
+    description: string;
+  }[];
   layoutMetrics: {
     label: string;
     value: string;
@@ -243,91 +250,239 @@ export const SKILL_CATEGORIES: SkillGroup[] = [
 
 export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
   {
-    id: 'courtyard-horizon-residence',
+    id: 'office-interior-design',
     index: '01',
-    categoryKey: 'residential',
-    title: 'The Courtyard Horizon Residence',
-    projectType: 'Residential Apartment · 3BHK Urban Dwelling',
-    location: 'Satellite District, Ahmedabad',
-    areaOrSpan: '1,450 sq.ft Carpet Area',
-    year: '2026 Concept',
-    imageUrl: '/src/assets/images/project_residential_apartment_1796139534075.jpg',
-    imageAlt:
-      'Photorealistic 3D interior render of a 3BHK modern apartment living and dining room with built-in walnut joinery and fluted glass partition.',
-    conceptAndChallenge:
-      'Designed for a multi-generational urban family, the original 3BHK builder floorplate suffered from a narrow, dark central corridor and fragmented living-dining sightlines. The objective was to unify the social core without compromising acoustic privacy for the adjacent study and bedrooms, while respecting existing RCC column grids and beam depths.',
-    softwareUsed: ['AutoCAD (2D Working Drawings)', 'SketchUp (3D Interior Massing & Joinery)', 'Video Editing Suite'],
-    keyFeatures: [
-      'Replaced a solid masonry divider with a steel-framed fluted glass partition, allowing natural balcony daylight to penetrate 8.5 meters deep into the dining zone.',
-      'Engineered a continuous 6.2-meter wall-to-wall walnut storage and media unit recessed cleanly between two structural columns.',
-      'Designed a stepped peripheral cove ceiling (125 mm drop) to conceal split-AC ducting and indirect warm 3000K architectural lighting.',
-      'Maintained minimum 1,050 mm clear circulation paths throughout the living, dining, and balcony threshold for effortless daily movement.',
-    ],
-    layoutMetrics: [
-      {label: 'Carpet Area', value: '1,450 sq.ft'},
-      {label: 'Living-Dining Span', value: '8.5 m × 4.4 m'},
-      {label: 'Clear Passage', value: '1,050 mm'},
-      {label: 'Drawing Scale', value: '1 : 50 CAD'},
-    ],
-    drawingSheetRef: 'SHEET A-101 · 3BHK FURNITURE & LIGHTING PLAN',
-  },
-  {
-    id: 'kala-brew-studio-hub',
-    index: '02',
     categoryKey: 'commercial',
-    title: 'Kala Brew & Studio Hub',
-    projectType: 'Commercial Office / Boutique Café',
-    location: 'Navrangpura, Ahmedabad',
-    areaOrSpan: '2,100 sq.ft Ground Floorplate',
-    year: '2026 Concept',
+    title: 'Office Interior Design — Corporate Workspace & Reception',
+    projectType: 'Commercial Office Interior · 2D AutoCAD Floor Plan',
+    location: 'Ahmedabad, Gujarat',
+    areaOrSpan: '36+ Workstations · Full Floorplate',
+    year: '2025 AutoCAD Plan',
     imageUrl: '/src/assets/images/project_commercial_cafe_1796139532020.jpg',
     imageAlt:
-      'Interior render of Kala Brew and Studio Hub featuring a terrazzo espresso counter, acoustic timber ceiling baffles, and co-working booths.',
+      '3D interior visualization of a modern collaborative workspace and lounge with acoustic ceiling baffles and warm ambient lighting.',
+    floorplanUrl: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_3.22.47_PM_af3a0c54.jpeg',
+    floorplanAlt:
+      '2D AutoCAD floor plan of Office Interior Design showing Open Workspace, Team Work Area, Reception Area, Waiting Lounge, Meeting Area, Pantry, and Washroom.',
+    floorplanBg: 'light',
     conceptAndChallenge:
-      'Converting a deep, rectangular commercial shell into a hybrid daytime café and focused co-working studio required careful acoustic separation and high-efficiency service flow. High footfall near the espresso bar risked disturbing deep-work tables, while an exposed 4.2-meter structural steel ceiling amplified ambient echo.',
-    softwareUsed: ['AutoCAD (Zoning & MEP Layout)', 'SketchUp (3D Spatial & Millwork Model)', 'Video Walkthrough Editor'],
+      'A spacious and well-organized commercial office layout engineered in AutoCAD to support daily professional workflows, high-density ergonomic seating, and seamless client hospitality. The primary spatial goal was separating quiet individual focus rows and centralized team islands from the welcoming reception, waiting lounge, and private executive meeting zone.',
+    softwareUsed: ['AutoCAD (2D Drafting & Furniture Layout)', 'SketchUp (3D Spatial Planning)', 'Circulation Zoning'],
     keyFeatures: [
-      'Established a clear three-zone acoustic gradient: lively front espresso bar, transitional communal high-tables, and semi-enclosed timber focus booths at the rear.',
-      'Specified suspended oak acoustic ceiling baffles aligned perpendicular to the structural I-beams to dampen reverberation while preserving industrial volume.',
-      'Detailed an L-shaped cast terrazzo service counter with ergonomic 900 mm prep height, concealed under-counter plumbing, and direct back-of-house pantry access.',
-      'Integrated recessed floor power boxes and warm task lighting into every co-working booth to eliminate exposed cord clutter.',
+      'Perimeter Individual Workstations paired with an 8-seat central Team Work Area to encourage collaboration without obstructing main aisles.',
+      'Dedicated front-of-house Reception Area and L-shaped Waiting Lounge sofa separated cleanly from active work bays.',
+      'Private Meeting / Executive Cabin positioned adjacent to reception for uninterrupted client interactions.',
+      'Self-contained Pantry / Refreshment nook and separate Washroom facility anchored near the service entrance with indoor greenery accents.',
+    ],
+    spaceBreakdown: [
+      {
+        zone: 'Open Workspace',
+        description:
+          'A spacious and well-organized office area designed with multiple workstations to support daily professional activities.',
+      },
+      {
+        zone: 'Individual Workstations',
+        description:
+          'Ergonomically arranged office desks with computers, chairs and storage facilities for employees.',
+      },
+      {
+        zone: 'Team Work Area',
+        description:
+          'A centrally planned workstation layout that encourages teamwork, communication and productivity.',
+      },
+      {
+        zone: 'Reception Area',
+        description:
+          'A welcoming entrance space with a reception desk and comfortable visitor seating.',
+      },
+      {
+        zone: 'Waiting Lounge',
+        description:
+          'A comfortable seating arrangement with a modern sofa and decorative elements for visitors.',
+      },
+      {
+        zone: 'Meeting Area',
+        description:
+          'A dedicated discussion space with seating arrangements for small meetings and client interactions.',
+      },
+      {
+        zone: 'Pantry / Refreshment Area',
+        description:
+          'A designated space for employee refreshments and basic utility requirements.',
+      },
+      {
+        zone: 'Washroom',
+        description:
+          'A separate toilet facility with a washbasin and essential sanitary fixtures.',
+      },
+      {
+        zone: 'Interior Elements',
+        description:
+          'Indoor plants, functional furniture placement and proper circulation enhance the overall workplace environment.',
+      },
     ],
     layoutMetrics: [
-      {label: 'Total Floorplate', value: '2,100 sq.ft'},
-      {label: 'Seating Capacity', value: '46 Covers'},
-      {label: 'Ceiling Height', value: '4,200 mm'},
-      {label: 'Drawing Scale', value: '1 : 75 CAD'},
+      {label: 'Workstations', value: '36 Seats'},
+      {label: 'Functional Zones', value: '9 Areas'},
+      {label: 'Pantry & Lounge', value: 'Included'},
+      {label: 'CAD Format', value: '2D Plan'},
     ],
-    drawingSheetRef: 'SHEET C-204 · ZONING & CEILING BAFFLE GRID',
+    drawingSheetRef: 'SHEET C-101 · OFFICE INTERIOR 2D PLAN',
   },
   {
-    id: 'sabarmati-timber-footbridge',
-    index: '03',
-    categoryKey: 'infrastructure',
-    title: 'Sabarmati Timber-Truss Footbridge & Promenade',
-    projectType: 'Civil Bridge / Public Infrastructure Integration',
-    location: 'Riverfront Corridor, Ahmedabad',
-    areaOrSpan: '42.0 m Clear Structural Span',
-    year: '2026 Concept',
-    imageUrl: '/src/assets/images/project_bridge_infrastructure_1796139531957.jpg',
+    id: 'residential-interior-design',
+    index: '02',
+    categoryKey: 'residential',
+    title: 'Residential Interior Design — Living, Bedrooms & Landscape',
+    projectType: 'Residential Interior · 2D AutoCAD Floor Plan',
+    location: 'Ahmedabad, Gujarat',
+    areaOrSpan: 'Multi-Suite Floorplate + Sit-Outs',
+    year: '2025 AutoCAD Plan',
+    imageUrl: '/src/assets/images/project_residential_apartment_1796139534075.jpg',
     imageAlt:
-      'Architectural visualization of a pedestrian steel-and-timber truss bridge connected to landscaped riverfront concrete seating and walkways.',
+      '3D interior visualization of a modern residential living and dining space with walnut joinery and warm cove lighting.',
+    floorplanUrl: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_3.22.47_PM__1__d9e127b2.jpeg',
+    floorplanAlt:
+      '2D AutoCAD floor plan of Residential Interior Design showing Living Area, Dining Area, Master and Guest Bedrooms, Modular Kitchens, Bathrooms, Staircase, and Outdoor Landscape.',
+    floorplanBg: 'dark',
     conceptAndChallenge:
-      'Drawing directly from Diploma Civil Engineering coursework, this concept explores how public infrastructure can feel as welcoming and tactile as an interior living room. The challenge was uniting a 42-meter pedestrian steel truss crossing with an accessible riverfront promenade—avoiding stark, sterile concrete barriers in favor of shaded rest alcoves and human-scale lighting.',
-    softwareUsed: ['AutoCAD (Structural Elevation & Site Plan)', 'SketchUp (3D Truss Massing & Promenade)', 'Video Editing Suite'],
+      'A comprehensive residential floor plan drafted in AutoCAD balancing generous family living and dining zones with private sleeping suites, modular kitchens, and perimeter landscaped balconies. Special attention was placed on central staircase circulation, natural ventilation access, and clean wet-zone plumbing alignment.',
+    softwareUsed: ['AutoCAD (2D Working Floor Plan)', 'SketchUp (3D Massing & Interior Layout)', 'Civil Space Zoning'],
     keyFeatures: [
-      'Paired an exposed structural steel Warren truss frame with a warm slatted timber soffit canopy to reduce solar heat gain and introduce interior-grade warmth.',
-      'Integrated continuous curved precast concrete planter benches along the lower riverfront walkway, creating pocket social nodes without obstructing cycle lanes.',
-      'Engineered 1:12 barrier-free approach ramps with slip-resistant brushed stone paving and 1,100 mm laminated glass balustrades for uninterrupted water views.',
-      'Concealed linear 2700K LED grazing strips inside truss chords and bench overhangs for glare-free evening pedestrian safety.',
+      'Spacious Living and Dining zones anchored centrally around the main passage and staircase core for effortless family movement.',
+      'Master and Guest Bedrooms furnished with king-size beds, side tables, full-height wardrobes, and attached modern bathrooms.',
+      'Modular L/U-shaped Kitchen layouts calibrated with ergonomic countertop triangles, stove/sink placement, and utility storage.',
+      'Perimeter Outdoor Landscape balconies with green plantation pockets and sit-out terraces linking interior rooms to daylight.',
+    ],
+    spaceBreakdown: [
+      {
+        zone: 'Living Area',
+        description:
+          'Spacious living area designed with comfortable seating, elegant furniture placement and a welcoming atmosphere.',
+      },
+      {
+        zone: 'Dining Area',
+        description:
+          'Dedicated dining space with a well-arranged dining table for family gatherings and daily use.',
+      },
+      {
+        zone: 'Master Bedroom',
+        description:
+          'A comfortable bedroom with a king-size bed, side tables, wardrobe and functional storage.',
+      },
+      {
+        zone: 'Guest Bedroom',
+        description:
+          'A thoughtfully planned bedroom with essential furniture, wardrobe and relaxing interiors.',
+      },
+      {
+        zone: 'Kitchen',
+        description:
+          'Modular kitchen layout with functional countertops, storage cabinets and efficient workspaces.',
+      },
+      {
+        zone: 'Bathrooms',
+        description:
+          'Modern bathrooms with well-planned sanitary fixtures, washbasins and bathing areas.',
+      },
+      {
+        zone: 'Passage & Staircase',
+        description:
+          'Well-organized circulation with easy accessibility and proper space utilization.',
+      },
+      {
+        zone: 'Outdoor Landscape',
+        description:
+          'Green plantation areas and sit-out spaces that create a refreshing connection with nature.',
+      },
     ],
     layoutMetrics: [
-      {label: 'Clear Span', value: '42.0 m'},
-      {label: 'Deck Width', value: '4.5 m'},
-      {label: 'Ramp Gradient', value: '1 : 12 ADA'},
-      {label: 'Drawing Scale', value: '1 : 100 CAD'},
+      {label: 'Living & Dining', value: 'Central Core'},
+      {label: 'Bedrooms', value: 'Master + Guest'},
+      {label: 'Vertical Core', value: 'Staircase'},
+      {label: 'CAD Format', value: '2D Plan'},
     ],
-    drawingSheetRef: 'SHEET S-302 · TRUSS ELEVATION & PROMENADE',
+    drawingSheetRef: 'SHEET R-201 · RESIDENTIAL INTERIOR 2D PLAN',
+  },
+  {
+    id: 'residential-exterior-design',
+    index: '03',
+    categoryKey: 'residential',
+    title: 'Residential Exterior Design — Modern Luxury Bungalow',
+    projectType: 'Residential Exterior · SketchUp 3D Model',
+    location: 'Ahmedabad, Gujarat',
+    areaOrSpan: 'Bungalow + Landscape & Boundary',
+    year: '2025 SketchUp 3D',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_4.05.28_PM_2f96f59c.jpeg',
+    imageAlt:
+      'SketchUp 3D model render of a modern luxury bungalow with vertical wooden cladding, charcoal-grey sloped entrance roof, marble porch steps, stone pathway, and illuminated boundary wall.',
+    conceptAndChallenge:
+      'A modern luxury bungalow designed in SketchUp with a contemporary geometric architectural style and distinct roof forms. Vertical wooden-texture cladding, large black aluminium-framed glazing, an elevated marble-finish entrance porch, landscaped lawns, an illuminated boundary wall, and a natural stone pathway create an inviting evening residential composition.',
+    softwareUsed: [
+      'SketchUp (3D Architectural Modeling)',
+      'Exterior Material & Cladding Texturing',
+      'Landscape & Night Lighting Setup',
+    ],
+    keyFeatures: [
+      'Geometric facade pairing flat slab roofing with a modern charcoal-grey sloped metal canopy over the main entrance.',
+      'Vertical wooden-texture exterior cladding contrasted against large black aluminium-framed glass windows and doors.',
+      'Elevated marble-finish entrance porch with decorative columns, stylish steps, and a natural stone driveway pathway.',
+      'Manicured lawns, tropical planters, ornate black metal boundary railings, and warm architectural LED & bollard lighting.',
+    ],
+    spaceBreakdown: [
+      {
+        zone: 'Architectural Concept',
+        description:
+          'A modern luxury bungalow designed with a contemporary geometric architectural style and unique roof forms.',
+      },
+      {
+        zone: 'Exterior Cladding',
+        description:
+          'Vertical wooden-texture cladding is used on the exterior walls to create a warm and elegant appearance.',
+      },
+      {
+        zone: 'Roof Design',
+        description:
+          'Combination of flat slab roofing and a sloped metal roof with a modern charcoal-grey finish.',
+      },
+      {
+        zone: 'Windows & Glazing',
+        description:
+          'Large black aluminium-framed glass windows and doors provide natural lighting and visual connectivity.',
+      },
+      {
+        zone: 'Entrance Design',
+        description:
+          'An elevated entrance porch with marble-finish flooring, decorative columns and stylish entrance steps.',
+      },
+      {
+        zone: 'Landscape Design',
+        description:
+          'Beautifully planned green lawns, tropical plants, decorative shrubs and garden beds enhance the exterior.',
+      },
+      {
+        zone: 'Boundary Design',
+        description:
+          'A modern compound wall with decorative black metal railings and illuminated pillars provides security and aesthetics.',
+      },
+      {
+        zone: 'Outdoor Lighting',
+        description:
+          'Warm LED strip lights, wall lights, garden spotlights and decorative bollard lights highlight the architectural features.',
+      },
+      {
+        zone: 'Driveway & Pathway',
+        description:
+          'A natural stone-finish pathway connects the main entrance with the front gate, creating an elegant approach.',
+      },
+    ],
+    layoutMetrics: [
+      {label: 'Model Type', value: '3D Bungalow'},
+      {label: 'Roof System', value: 'Slab + Sloped'},
+      {label: 'Facade Finish', value: 'Timber + Glass'},
+      {label: '3D Elements', value: '9 Features'},
+    ],
+    drawingSheetRef: 'MODEL E-301 · RESIDENTIAL EXTERIOR 3D',
   },
 ];
 
@@ -502,12 +657,17 @@ export function buildPortfolioMarkdown(): string {
 
   const projectsMarkdown = PROJECT_CASE_STUDIES.map((proj) => {
     const features = proj.keyFeatures.map((f) => `- ${f}`).join('\n');
+    const spaceZones = proj.spaceBreakdown?.length
+      ? `\n- **Space Description & Zone Program:**\n${proj.spaceBreakdown
+          .map((z) => `  - **${z.zone}:** ${z.description}`)
+          .join('\n')}`
+      : '';
     return `### Project ${proj.index}: ${proj.title}
 - **Project Type:** ${proj.projectType} (${proj.areaOrSpan} · ${proj.location})
 - **Design Concept & Spatial Challenge:** ${proj.conceptAndChallenge}
 - **Software Used:** ${proj.softwareUsed.join(', ')}
 - **Key Features & Layout Details:**
-${features}`;
+${features}${spaceZones}`;
   }).join('\n\n---\n\n');
 
   const certsMarkdown = CERTIFICATES.map(
@@ -574,12 +734,17 @@ ${reelBullets}
 
 export function buildSingleProjectMarkdown(proj: ProjectCaseStudy): string {
   const features = proj.keyFeatures.map((f) => `- ${f}`).join('\n');
+  const spaceZones = proj.spaceBreakdown?.length
+    ? `\n- **Space Description & Zone Program:**\n${proj.spaceBreakdown
+        .map((z) => `  - **${z.zone}:** ${z.description}`)
+        .join('\n')}`
+    : '';
   return `### Project ${proj.index}: ${proj.title}
 - **Project Type:** ${proj.projectType} (${proj.areaOrSpan} · ${proj.location})
 - **Design Concept & Spatial Challenge:** ${proj.conceptAndChallenge}
 - **Software Used:** ${proj.softwareUsed.join(', ')}
 - **Key Features & Layout Details:**
-${features}`;
+${features}${spaceZones}`;
 }
 
 export function buildCinematicPromptsMarkdown(): string {

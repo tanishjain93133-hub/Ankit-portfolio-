@@ -13,15 +13,17 @@ interface ProjectLightboxProps {
 }
 
 export function ProjectLightbox({project, onClose}: ProjectLightboxProps) {
-  const [viewMode, setViewMode] = useState<'render' | 'cad'>('render');
+  const [viewMode, setViewMode] = useState<'render' | 'cad'>('cad');
   const [copied, setCopied] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [cadImgError, setCadImgError] = useState(false);
 
   useEffect(() => {
-    setViewMode('render');
+    setViewMode(project?.floorplanUrl ? 'cad' : 'render');
     setCopied(false);
     setImgError(false);
-  }, [project?.id]);
+    setCadImgError(false);
+  }, [project?.id, project?.floorplanUrl]);
 
   useEffect(() => {
     if (!project) return;
@@ -92,6 +94,17 @@ export function ProjectLightbox({project, onClose}: ProjectLightboxProps) {
                 <div className="flex items-center gap-1 p-1 bg-white/5 border border-white/10 rounded-lg">
                   <button
                     type="button"
+                    onClick={() => setViewMode('cad')}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] ${
+                      viewMode === 'cad'
+                        ? 'bg-[#F59E0B] text-[#07090F] font-semibold'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    2D Floorplan
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setViewMode('render')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
                       viewMode === 'render'
@@ -100,17 +113,6 @@ export function ProjectLightbox({project, onClose}: ProjectLightboxProps) {
                     }`}
                   >
                     3D Visualization
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('cad')}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
-                      viewMode === 'cad'
-                        ? 'bg-[#06B6D4] text-[#07090F] font-semibold'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    2D CAD Schematic
                   </button>
                 </div>
 
@@ -145,7 +147,7 @@ export function ProjectLightbox({project, onClose}: ProjectLightboxProps) {
 
             {/* Media Viewport */}
             <div className="p-6 md:p-8 space-y-8">
-              <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#090D16] border border-white/10">
+              <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#090D16] border border-white/10">
                 <AnimatePresence mode="wait">
                   {viewMode === 'render' ? (
                     <motion.div
@@ -181,10 +183,26 @@ export function ProjectLightbox({project, onClose}: ProjectLightboxProps) {
                       transition={{duration: 0.2}}
                       className="w-full h-full"
                     >
-                      <BlueprintSchematics
-                        type={project.categoryKey}
-                        sheetRef={project.drawingSheetRef}
-                      />
+                      {project.floorplanUrl && !cadImgError ? (
+                        <div
+                          className={`w-full h-full p-4 flex items-center justify-center ${
+                            project.floorplanBg === 'light' ? 'bg-white' : 'bg-[#020408]'
+                          }`}
+                        >
+                          <img
+                            src={project.floorplanUrl}
+                            alt={project.floorplanAlt ?? project.title}
+                            referrerPolicy="no-referrer"
+                            onError={() => setCadImgError(true)}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <BlueprintSchematics
+                          type={project.categoryKey}
+                          sheetRef={project.drawingSheetRef}
+                        />
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -240,6 +258,31 @@ export function ProjectLightbox({project, onClose}: ProjectLightboxProps) {
                   </ul>
                 </div>
               </div>
+
+              {/* Full Space Breakdown Grid */}
+              {project.spaceBreakdown && project.spaceBreakdown.length > 0 && (
+                <div className="pt-6 border-t border-white/10">
+                  <h4 className="text-sm font-semibold text-white mb-4">
+                    Detailed Space Description & Zone Program
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {project.spaceBreakdown.map((item, idx) => (
+                      <div
+                        key={item.zone}
+                        className="rounded-xl bg-[#07090F]/80 border border-white/10 p-4 space-y-1.5"
+                      >
+                        <div className="flex items-center justify-between text-xs font-mono">
+                          <span className="text-[#06B6D4]">0{idx + 1}</span>
+                          <span className="text-[#F59E0B]">{item.zone}</span>
+                        </div>
+                        <p className="text-xs leading-relaxed text-slate-300">
+                          {item.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
         </motion.div>
