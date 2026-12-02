@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var own = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (own && own.get && !own.set && own.configurable) {
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: own.enumerable,
+              get: own.get,
+              set: function () {},
+            });
+          } else if (!own && window.Window && Window.prototype) {
+            var proto = Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
+            if (proto && proto.get && !proto.set) {
+              Object.defineProperty(window, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get: function () {
+                  return proto.get.call(window);
+                },
+                set: function () {},
+              });
+            }
+          }
+        } catch (_err) {}
+      })();
+    </script>
+    <title>Ankit Suthar — Interior Designer & Spatial Planner</title>
+    <meta
+      name="description"
+      content="Interactive 3D architectural portfolio for Ankit Suthar — Aspiring Interior Designer & Spatial Planner (Diploma in Civil Engineering, Silver Oak University, Ahmedabad). AutoCAD, SketchUp, 3D Modeling & Visual Storytelling."
+    />
+    <meta property="og:title" content="Ankit Suthar — Interior Designer & Spatial Planner" />
+    <meta
+      property="og:description"
+      content="Three.js & GSAP interactive interior design portfolio bridging Civil Engineering precision with 3D spatial modeling and visual storytelling."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#07090F] text-[#E2E8F0] antialiased selection:bg-[#06B6D4]/25 selection:text-[#67E8F9]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
